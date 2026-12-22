@@ -1,0 +1,4 @@
+tests/*.png
+__pycache__/
+promo/out/
+promo/logs/

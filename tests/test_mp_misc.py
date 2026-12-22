@@ -23,10 +23,10 @@ try:
         print('hostile name stored as:', repr(pl['name']))
         chk('markup stripped from the name', '<' not in pl['name'] and '>' not in pl['name'] and len(pl['name']) <= 12)
         chk('no injected element in the master lobby DOM', H.locator('#lbSlots img').count() == 0 and H.evaluate("!document.querySelector('#lbSlots [onerror]')"))
-        chk("guest's equipped skin is seen by the master", pl['eq'] == {'c': 'blue', 'h': 'crown', 'b': 'cape'})
+        chk("guest's equipped skin is seen by the master", pl['eq'] == {'c': 'blue', 'h': 'crown', 'b': 'cape', 'a': '', 'e': ''})
         # forged skin values are sanitised
-        G.evaluate("window.__katak.mp.sendRaw({t:'eq', eq:{c:'__proto__', h:'toString', b:{x:1}}})"); H.wait_for_timeout(500)
-        chk('forged skin values fall back to defaults', st(H)['players'][1]['eq'] == {'c': 'green', 'h': '', 'b': ''})
+        G.evaluate("window.__katak.mp.sendRaw({t:'eq', eq:{c:'__proto__', h:'toString', b:{x:1}, a:'constructor', e:'hasOwnProperty'}})"); H.wait_for_timeout(500)
+        chk('forged skin values fall back to defaults', st(H)['players'][1]['eq'] == {'c': 'green', 'h': '', 'b': '', 'a': '', 'e': ''})
         G.evaluate("window.__katak.mp.sendRaw({t:'name', name:'x'.repeat(500)})"); H.wait_for_timeout(500)
         chk('very long forged name is cut to 12', len(st(H)['players'][1]['name']) <= 12)
         G.evaluate("window.__katak.mp.sendRaw({t:'ready', v:'yes', junk:{a:1}}); window.__katak.mp.sendRaw(123); window.__katak.mp.sendRaw('text'); window.__katak.mp.sendRaw([1,2]); window.__katak.mp.sendRaw({t:{}})"); H.wait_for_timeout(500)
